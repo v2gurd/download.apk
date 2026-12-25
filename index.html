@@ -2,162 +2,496 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07162e">
-<meta name="description" content="دانلود رسمی اپلیکیشن V2GURD برای اندروید">
-<title>V2GURD | دانلود رسمی اپلیکیشن</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Tahoma,Arial,sans-serif;
-background:#f4f7fc;color:#10213d;
-line-height:1.9
-}
-a{text-decoration:none}
-.hero{
-background:linear-gradient(135deg,#06142b,#102d59 65%,#164c83);
-color:white;padding:25px 7% 85px;
-position:relative;overflow:hidden
-}
-.hero:after{
-content:"";position:absolute;width:430px;height:430px;
-border:1px solid #ffffff17;border-radius:50%;
-left:-130px;top:-190px;
-box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05
-}
-nav{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:#75baff}
-.navtag{font-size:12px;color:#c9ddf7}
-.hero-content{
-max-width:850px;margin:95px auto 0;text-align:center;
-position:relative;z-index:2
-}
-.eyebrow{font-size:12px;letter-spacing:3px;color:#91c8ff}
-h1{font-size:clamp(29px,5vw,48px);line-height:1.6;margin:18px 0}
-.hero-content p{color:#d1def0;font-size:15px;max-width:590px;margin:auto}
-.main{max-width:900px;margin:-40px auto 0;padding:0 20px;position:relative;z-index:3}
-.download-card{
-background:white;border:1px solid #e4eaf3;border-radius:20px;
-padding:35px;text-align:center;
-box-shadow:0 20px 60px #102d5912
-}
-.app-icon{
-width:76px;height:76px;border-radius:20px;margin:0 auto 18px;
-background:linear-gradient(145deg,#0b2852,#2879c5);
-display:grid;place-items:center;color:white;font-size:27px;font-weight:bold;
-box-shadow:0 9px 25px #1559a733
-}
-.download-card h2{font-size:23px;margin-bottom:7px}
-.muted{color:#77869c;font-size:13px}
-.download-btn{
-display:block;max-width:350px;margin:27px auto 12px;
-background:linear-gradient(100deg,#1259a7,#247dd0);
-color:white;padding:15px 20px;border-radius:11px;
-font-weight:bold;font-size:16px;
-box-shadow:0 9px 22px #1766b533;transition:.2s
-}
-.download-btn:hover{transform:translateY(-3px);box-shadow:0 13px 27px #1766b544}
-.file-info{font-size:12px;color:#8290a4}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:28px 0}
-.feature{
-background:white;border:1px solid #e8edf5;border-radius:15px;
-padding:22px 15px;text-align:center
-}
-.feature .symbol{font-size:25px;color:#2374bd;margin-bottom:8px}
-.feature h3{font-size:14px;margin-bottom:5px}
-.feature p{font-size:11px;color:#8290a4}
-.guide{background:white;border-radius:17px;padding:28px;margin-bottom:25px}
-.guide h2{font-size:19px;margin-bottom:20px}
-.step{display:flex;gap:14px;align-items:flex-start;margin:15px 0}
-.number{
-min-width:29px;height:29px;border-radius:9px;
-background:#eaf3ff;color:#1765ad;text-align:center;font-weight:bold
-}
-.step p{font-size:13px;color:#52647c}
-.notice{
-background:#edf5ff;border-right:3px solid #287bc5;
-padding:14px 17px;border-radius:8px;font-size:12px;color:#47617f;
-margin-top:20px
-}
-footer{text-align:center;padding:30px 15px;color:#8996a9;font-size:11px}
-@media(max-width:600px){
-.hero{padding:22px 6% 75px}
-.hero-content{margin-top:70px}
-.features{grid-template-columns:1fr}
-.download-card{padding:28px 18px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="دانلود اپلیکیشن V2GURD برای اندروید">
+  <title>V2GURD — دریافت اپلیکیشن</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #071426;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    body.checking {
+      visibility: hidden;
+    }
+
+    .container {
+      width: min(100% - 36px, 1050px);
+      margin: auto;
+    }
+
+    header {
+      padding: 25px 0;
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .brand span {
+      color: #4b9cff;
+    }
+
+    .version {
+      color: #9eb6d2;
+      font-size: 12px;
+    }
+
+    .hero {
+      padding: 85px 0 65px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      color: #74b5ff;
+      background: #16365b;
+      border: 1px solid #285486;
+      padding: 9px 17px;
+      border-radius: 30px;
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.7;
+      margin: 0 auto 15px;
+      max-width: 750px;
+    }
+
+    .hero p {
+      color: #a9bdd4;
+      font-size: 15px;
+      line-height: 2.2;
+      max-width: 620px;
+      margin: auto;
+    }
+
+    .download-card {
+      max-width: 570px;
+      margin: 38px auto 0;
+      padding: 30px;
+      background: linear-gradient(145deg, #102b4a, #0b1d33);
+      border: 1px solid #24496f;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px #0004;
+    }
+
+    .app-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 18px;
+      border-radius: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #398fff, #1554a7);
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .download-card h2 {
+      font-size: 21px;
+      margin: 0 0 10px;
+    }
+
+    .download-card p {
+      color: #a9bdd4;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .download-button {
+      display: block;
+      text-decoration: none;
+      background: linear-gradient(90deg, #2675d7, #398fff);
+      color: white;
+      padding: 17px;
+      border-radius: 12px;
+      margin-top: 24px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .download-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px #2675d755;
+    }
+
+    .file-info {
+      margin-top: 16px;
+      color: #829bb7;
+      font-size: 11px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      margin: 25px 0 65px;
+    }
+
+    .feature {
+      padding: 24px 18px;
+      background: #0d2038;
+      border: 1px solid #1c3858;
+      border-radius: 15px;
+    }
+
+    .feature h3 {
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+
+    .feature p {
+      color: #9eb3cc;
+      font-size: 12px;
+      line-height: 2;
+      margin: 0;
+    }
+
+    .guide {
+      padding: 30px;
+      background: #0c1e34;
+      border: 1px solid #1c3858;
+      border-radius: 18px;
+      margin-bottom: 55px;
+    }
+
+    .guide h2 {
+      font-size: 20px;
+      margin-top: 0;
+    }
+
+    .guide ol {
+      color: #b5c6d9;
+      line-height: 2.8;
+      font-size: 13px;
+      padding-right: 20px;
+    }
+
+    .security {
+      padding: 18px;
+      background: #102b49;
+      border-radius: 12px;
+      color: #a9c9ed;
+      font-size: 12px;
+      line-height: 2;
+      margin-bottom: 45px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid #ffffff12;
+      color: #7188a2;
+      font-size: 12px;
+    }
+
+    #country-block {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: #071426;
+      text-align: center;
+    }
+
+    .block-card {
+      max-width: 440px;
+      width: 100%;
+      padding: 35px 25px;
+      border: 1px solid #29496d;
+      border-radius: 20px;
+      background: #0d2038;
+    }
+
+    .block-card h2 {
+      font-size: 23px;
+    }
+
+    .block-card p {
+      color: #b5c7dc;
+      line-height: 2.2;
+      font-size: 14px;
+    }
+
+    .retry-button {
+      background: #2878df;
+      color: white;
+      border: 0;
+      padding: 14px 25px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    #vpn-warning {
+      display: none;
+      position: fixed;
+      z-index: 99998;
+      bottom: 15px;
+      left: 15px;
+      right: 15px;
+      max-width: 570px;
+      margin: auto;
+      background: #102b49;
+      border: 1px solid #355b84;
+      color: #fff;
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    #vpn-warning button {
+      background: none;
+      border: 0;
+      color: #83bcff;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+
+    @media(max-width: 700px) {
+      .hero {
+        padding: 60px 0 40px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .download-card {
+        padding: 24px 18px;
+      }
+
+      .guide {
+        padding: 23px 18px;
+      }
+    }
+  </style>
 </head>
-<body>
-<header class="hero">
-<nav>
-<div class="logo">V2GURD<span>.</span></div>
-<div class="navtag">OFFICIAL DOWNLOAD CENTER</div>
-</nav>
-<div class="hero-content">
-<div class="eyebrow">V2GURD FOR ANDROID</div>
-<h1>تجربه‌ای مطمئن، با یک انتخاب ساده</h1>
-<p>نسخه اندروید V2GURD را از صفحه رسمی دریافت کنید و تجربه‌ای ساده و یکپارچه داشته باشید.</p>
-</div>
-</header>
 
-<main class="main">
-<section class="download-card">
-<div class="app-icon">V</div>
-<h2>اپلیکیشن V2GURD</h2>
-<p class="muted">نسخه اندروید · فایل نصب</p>
+<body class="checking">
 
-<a class="download-btn"
-href="https://gitlab.com/v2gurd/v2gurd-android/-/raw/main/V2GURD-debug-apk_22.zip"
-download>
-↓ دریافت اپلیکیشن
-</a>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">V2<span>GURD</span></div>
+      <div class="version">نسخه اندروید</div>
+    </div>
+  </header>
 
-<div class="file-info">فایل ZIP · حجم تقریبی ۶۶ مگابایت</div>
-</section>
+  <main class="container">
 
-<section class="features">
-<div class="feature">
-<div class="symbol">◈</div>
-<h3>دریافت مستقیم</h3>
-<p>دسترسی مستقیم به فایل برنامه</p>
-</div>
-<div class="feature">
-<div class="symbol">⌘</div>
-<h3>تجربه ساده</h3>
-<p>مراحل دریافت و نصب آسان</p>
-</div>
-<div class="feature">
-<div class="symbol">◇</div>
-<h3>مرکز رسمی</h3>
-<p>صفحه اختصاصی دانلود V2GURD</p>
-</div>
-</section>
+    <section class="hero">
+      <div class="tag">V2GURD FOR ANDROID</div>
 
-<section class="guide">
-<h2>راهنمای نصب</h2>
-<div class="step">
-<div class="number">۱</div>
-<p>فایل برنامه را با دکمه دریافت اپلیکیشن دانلود کنید.</p>
-</div>
-<div class="step">
-<div class="number">۲</div>
-<p>فایل ZIP را باز کرده و APK داخل آن را استخراج کنید.</p>
-</div>
-<div class="step">
-<div class="number">۳</div>
-<p>فایل APK را اجرا کنید و در صورت درخواست، اجازه نصب از این منبع را فعال کنید.</p>
-</div>
-<div class="notice">
-توجه: این نسخه با فرمت ZIP ارائه شده است. برای نصب، ابتدا باید فایل APK را از داخل آن استخراج کنید.
-</div>
-</section>
-</main>
+      <h1>تجربه‌ای مطمئن، با یک انتخاب ساده</h1>
 
-<footer>
-V2GURD © 2026 — All rights reserved.
-</footer>
+      <p>
+        اپلیکیشن V2GURD برای سیستم‌عامل اندروید.
+        فایل برنامه را دریافت کنید و مراحل نصب را دنبال کنید.
+      </p>
+
+      <div class="download-card">
+        <div class="app-icon">VG</div>
+
+        <h2>V2GURD برای اندروید</h2>
+
+        <p>
+          فایل دریافت‌شده به‌صورت ZIP است.
+          پس از دانلود، آن را استخراج کنید و فایل APK را نصب کنید.
+        </p>
+
+        <a
+          class="download-button"
+          href="https://gitlab.com/v2gurd/v2gurd-android/-/raw/main/V2GURD-debug-apk_22.zip"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          دریافت نسخه اندروید
+        </a>
+
+        <div class="file-info">
+          فایل ZIP شامل برنامه نصب اندروید
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+
+      <div class="feature">
+        <h3>راه‌اندازی ساده</h3>
+        <p>
+          دریافت فایل و نصب برنامه با چند مرحله ساده.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3>نسخه اندروید</h3>
+        <p>
+          فایل مخصوص دستگاه‌های دارای سیستم‌عامل اندروید.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3>دسترسی آسان</h3>
+        <p>
+          دریافت فایل نصب از طریق لینک مستقیم ارائه‌شده.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="guide">
+      <h2>راهنمای نصب برنامه</h2>
+
+      <ol>
+        <li>روی دکمه دریافت نسخه اندروید بزنید.</li>
+        <li>پس از دانلود، فایل ZIP را استخراج کنید.</li>
+        <li>فایل APK استخراج‌شده را باز کنید.</li>
+        <li>در صورت نیاز، اجازه نصب برنامه را فعال کنید.</li>
+        <li>نصب را کامل کنید و برنامه را اجرا کنید.</li>
+      </ol>
+    </section>
+
+    <div class="security">
+      برای دریافت فایل برنامه، توصیه می‌شود VPN روشن باشد.
+      فایل را فقط از منبع رسمی ارائه‌شده دریافت کنید.
+    </div>
+
+  </main>
+
+  <footer>
+    © V2GURD — All rights reserved
+  </footer>
+
+  <div id="country-block">
+    <div class="block-card">
+      <h2>دسترسی امکان‌پذیر نیست</h2>
+      <p>
+        اتصال شما با IP ایران شناسایی شده است.
+        برای ورود به وب‌سایت، VPN خود را روشن کنید
+        و دوباره اتصال را بررسی کنید.
+      </p>
+      <button class="retry-button" onclick="checkCountry()">
+        بررسی مجدد اتصال
+      </button>
+    </div>
+  </div>
+
+  <div id="vpn-warning">
+    تشخیص موقعیت IP امکان‌پذیر نبود.
+    برای دانلود فایل، VPN خود را روشن کنید.
+    <button onclick="this.parentElement.style.display='none'">
+      متوجه شدم
+    </button>
+  </div>
+
+  <script>
+    async function detectCountry() {
+
+      const services = [
+        {
+          url: "https://ipapi.co/json/",
+          getCountry: data => data.country_code
+        },
+        {
+          url: "https://ipwho.is/",
+          getCountry: data => data.country_code
+        }
+      ];
+
+      for (const service of services) {
+        try {
+          const controller = new AbortController();
+
+          const timer = setTimeout(
+            () => controller.abort(),
+            5000
+          );
+
+          const response = await fetch(service.url, {
+            cache: "no-store",
+            signal: controller.signal
+          });
+
+          clearTimeout(timer);
+
+          if (!response.ok) continue;
+
+          const data = await response.json();
+          const country = service.getCountry(data);
+
+          if (country) {
+            return country.toUpperCase();
+          }
+
+        } catch (error) {
+          continue;
+        }
+      }
+
+      return null;
+    }
+
+    async function checkCountry() {
+
+      const block = document.getElementById("country-block");
+      const warning = document.getElementById("vpn-warning");
+
+      block.style.display = "none";
+      document.body.classList.add("checking");
+
+      const country = await detectCountry();
+
+      if (country === "IR") {
+
+        block.style.display = "flex";
+        document.body.classList.remove("checking");
+        warning.style.display = "none";
+
+      } else {
+
+        block.style.display = "none";
+        document.body.classList.remove("checking");
+
+        if (!country) {
+          warning.style.display = "block";
+        } else {
+          warning.style.display = "none";
+        }
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", checkCountry);
+  </script>
+
 </body>
 </html>
